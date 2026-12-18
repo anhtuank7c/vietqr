@@ -1,5 +1,7 @@
 # Laravel VietQR
 
+[![Build Status](https://app.travis-ci.com/anhtuank7c/vietqr.svg?branch=main)](https://app.travis-ci.com/anhtuank7c/vietqr)
+
 Tạo mã **VietQR (NAPAS 247)** ngay trong ứng dụng Laravel, không gọi API bên ngoài: chuỗi payload EMVCo, ảnh QR dạng SVG / PNG / JPG, tra cứu ngân hàng và link ảnh Quick Link của img.vietqr.io.
 
 Package này **dựa trên [vietqr/vietqr-node](https://github.com/vietqr/vietqr-node)** (thư viện VietQR cho Node.js của Casso, giấy phép MIT): đây là bản chuyển sang PHP/Laravel của vietqr-node 1.2.0. Với cùng một nội dung, mã QR sinh ra giống bản Node từng module.
@@ -20,6 +22,7 @@ $qr->dataUri();   // data:image/svg+xml;base64,...
 
 ## Mục lục
 
+- [Chạy thử ngay](#chạy-thử-ngay)
 - [Yêu cầu](#yêu-cầu)
 - [Cài đặt](#cài-đặt)
 - [Cấu hình](#cấu-hình)
@@ -31,6 +34,38 @@ $qr->dataUri();   // data:image/svg+xml;base64,...
 - [Khác biệt so với vietqr-node](#khác-biệt-so-với-vietqr-node)
 - [Chạy test](#chạy-test)
 - [Giấy phép](#giấy-phép)
+
+## Chạy thử ngay
+
+Repo có sẵn một trang demo trong [`example/`](example): form nhập thông tin chuyển khoản, mã QR, chuỗi payload, link tải ảnh và đoạn code tương ứng. Clone về rồi chọn một trong hai cách.
+
+**Có Docker** (không cần cài PHP hay Composer):
+
+```bash
+git clone https://github.com/anhtuank7c/vietqr.git
+cd vietqr
+docker compose up
+```
+
+**Có PHP 8.2 trở lên và Composer:**
+
+```bash
+git clone https://github.com/anhtuank7c/vietqr.git
+cd vietqr
+composer install
+composer serve
+```
+
+Sau đó mở <http://localhost:8000>. Lần chạy đầu chậm hơn vì phải tải các gói phụ thuộc.
+
+![Trang demo](example/screenshot.png)
+
+Trang demo là một ứng dụng Laravel thật, dựng bằng [Orchestra Testbench](https://packages.tools/testbench) nên không cần tạo project riêng. Code của nó cũng là ví dụ tích hợp:
+
+- [`example/src/DemoController.php`](example/src/DemoController.php): nhận dữ liệu từ người dùng, đổi `InvalidTransferException` thành lỗi của từng ô, trả ảnh QR từ route.
+- [`example/resources/views/demo.blade.php`](example/resources/views/demo.blade.php): vẽ mã bằng `{{ $qr }}` và `<x-vietqr>`.
+
+Cách chạy bằng Docker dùng image `composer:2`, không có extension GD, nên trang demo ở đó không có nút tải JPG.
 
 ## Yêu cầu
 
@@ -303,6 +338,8 @@ composer test
 ```
 
 Bộ test gồm các payload lấy từ ảnh thật của api.vietqr.io / img.vietqr.io và 170 mã QR mẫu sinh bởi bộ mã hóa của vietqr-node (version 1 đến 40, đủ 4 mức sửa lỗi và 8 mask).
+
+Mỗi lần đẩy code lên nhánh `main` hoặc mở pull request, [Travis CI](https://app.travis-ci.com/anhtuank7c/vietqr) chạy các bước trong [`.travis.yml`](.travis.yml): kiểm tra `composer.json`, kiểm tra cú pháp mọi file PHP, rồi chạy bộ test (gồm cả test cho trang demo) trên PHP 8.1 + Laravel 10, PHP 8.2 + Laravel 11 và 12, PHP 8.3 và 8.4 + Laravel 13.
 
 ## Giấy phép
 

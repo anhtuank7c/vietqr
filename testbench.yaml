@@ -1,0 +1,5 @@
+# The Laravel application behind "composer serve": Orchestra Testbench boots a
+# skeleton app and loads the package together with the demo page in example/.
+providers:
+  - anhtuank7c\VietQR\VietQrServiceProvider
+  - anhtuank7c\VietQR\Example\ExampleServiceProvider

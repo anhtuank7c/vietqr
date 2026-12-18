@@ -50,11 +50,16 @@
     },
     "autoload-dev": {
         "psr-4": {
+            "anhtuank7c\\VietQR\\Example\\": "example/src/",
             "anhtuank7c\\VietQR\\Tests\\": "tests/"
         }
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/testbench serve --ansi"
+        ]
     },
     "extra": {
         "laravel": {
