@@ -8,4 +8,4 @@
 /example            export-ignore
 /testbench.yaml     export-ignore
 /compose.yaml       export-ignore
-/.travis.yml        export-ignore
+/.github            export-ignore

@@ -1,6 +1,6 @@
 # Laravel VietQR
 
-[![Build Status](https://app.travis-ci.com/anhtuank7c/vietqr.svg?branch=main)](https://app.travis-ci.com/anhtuank7c/vietqr)
+[![tests](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml)
 
 Tạo mã **VietQR (NAPAS 247)** ngay trong ứng dụng Laravel, không gọi API bên ngoài: chuỗi payload EMVCo, ảnh QR dạng SVG / PNG / JPG, tra cứu ngân hàng và link ảnh Quick Link của img.vietqr.io.
 
@@ -339,7 +339,7 @@ composer test
 
 Bộ test gồm các payload lấy từ ảnh thật của api.vietqr.io / img.vietqr.io và 170 mã QR mẫu sinh bởi bộ mã hóa của vietqr-node (version 1 đến 40, đủ 4 mức sửa lỗi và 8 mask).
 
-Mỗi lần đẩy code lên nhánh `main` hoặc mở pull request, [Travis CI](https://app.travis-ci.com/anhtuank7c/vietqr) chạy các bước trong [`.travis.yml`](.travis.yml): kiểm tra `composer.json`, kiểm tra cú pháp mọi file PHP, rồi chạy bộ test (gồm cả test cho trang demo) trên PHP 8.1 + Laravel 10, PHP 8.2 + Laravel 11 và 12, PHP 8.3 và 8.4 + Laravel 13.
+Mỗi lần đẩy code lên nhánh `main` hoặc mở pull request, [GitHub Actions](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml) chạy các bước trong [`.github/workflows/tests.yml`](.github/workflows/tests.yml): kiểm tra `composer.json`, kiểm tra cú pháp mọi file PHP, rồi chạy bộ test (gồm cả test cho trang demo) trên PHP 8.1 + Laravel 10, PHP 8.2 + Laravel 11 và 12, PHP 8.3 và 8.4 + Laravel 13.
 
 ## Giấy phép
 
