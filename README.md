@@ -1,6 +1,7 @@
 # Laravel VietQR
 
 [![tests](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml)
+[![Packagist](https://img.shields.io/packagist/v/anhtuank7c/vietqr.svg)](https://packagist.org/packages/anhtuank7c/vietqr)
 
 Tạo mã **VietQR (NAPAS 247)** ngay trong ứng dụng Laravel, không gọi API bên ngoài: chuỗi payload EMVCo, ảnh QR dạng SVG / PNG / JPG, tra cứu ngân hàng và link ảnh Quick Link của img.vietqr.io.
 
@@ -75,18 +76,10 @@ Cách chạy bằng Docker dùng image `composer:2`, không có extension GD, n�
 
 ## Cài đặt
 
-Package chưa được đưa lên Packagist. Khai báo repository GitHub trong `composer.json` của ứng dụng, rồi cài:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/anhtuank7c/vietqr" }
-    ]
-}
-```
+Cài từ [Packagist](https://packagist.org/packages/anhtuank7c/vietqr):
 
 ```bash
-composer require anhtuank7c/vietqr:dev-main
+composer require anhtuank7c/vietqr
 ```
 
 Service provider và facade `VietQr` được Laravel tự nhận. Xuất file cấu hình nếu cần chỉnh:
