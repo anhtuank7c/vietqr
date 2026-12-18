@@ -1,0 +1,74 @@
+{
+    "name": "anhtuank7c/vietqr",
+    "description": "Generate VietQR (NAPAS 247) payment QR codes offline in Laravel: EMVCo payload, SVG/PNG/JPG images, bank lookup and img.vietqr.io Quick Links.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/anhtuank7c/vietqr",
+    "authors": [
+        {
+            "name": "Tuan Nguyen",
+            "homepage": "https://github.com/anhtuank7c"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/anhtuank7c/vietqr/issues",
+        "source": "https://github.com/anhtuank7c/vietqr"
+    },
+    "keywords": [
+        "laravel",
+        "vietqr",
+        "napas",
+        "napas247",
+        "qr",
+        "qrcode",
+        "emvco",
+        "payment",
+        "quicklink"
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/console": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/view": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.5",
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.5|^12.0"
+    },
+    "suggest": {
+        "ext-gd": "Required for JPEG output (SVG and PNG need no extension).",
+        "ext-zlib": "Compresses PNG output; without it PNG files are larger.",
+        "guzzlehttp/guzzle": "Required when vietqr.banks.source is \"api\" (live bank list)."
+    },
+    "autoload": {
+        "psr-4": {
+            "anhtuank7c\\VietQR\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "anhtuank7c\\VietQR\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "anhtuank7c\\VietQR\\VietQrServiceProvider"
+            ],
+            "aliases": {
+                "VietQr": "anhtuank7c\\VietQR\\Facades\\VietQr"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
