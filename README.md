@@ -69,6 +69,20 @@ Trang demo là một ứng dụng Laravel thật, dựng bằng [Orchestra Testb
 
 Cách chạy bằng Docker dùng image `composer:2`, không có extension GD, nên trang demo ở đó không có nút tải JPG.
 
+Nếu `docker compose up` dừng với lỗi `SSL certificate ... unable to get local issuer certificate` thì máy bạn có phần mềm diệt virus hoặc proxy công ty giải mã HTTPS, và Composer trong container không tin chứng chỉ của nó. Xuất chứng chỉ gốc (root CA) của phần mềm đó ra file `.local/root-ca.crt`, rồi tạo `compose.override.yaml` cạnh `compose.yaml`:
+
+```yaml
+services:
+  demo:
+    volumes:
+      - ./.local/root-ca.crt:/extra-ca.crt:ro
+    environment:
+      COMPOSER_CAFILE: /extra-ca.crt
+      SSL_CERT_FILE: /extra-ca.crt
+```
+
+Docker Compose tự nạp file này; cả hai đường dẫn đều đã nằm trong `.gitignore`.
+
 ## Yêu cầu
 
 - PHP 8.1 trở lên
