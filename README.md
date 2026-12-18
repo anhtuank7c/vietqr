@@ -297,6 +297,8 @@ Muốn dùng nguồn khác, bind `anhtuank7c\VietQR\Contracts\BankRepository` tr
 
 ## Bảo mật
 
+Phát hiện lỗ hổng? Xin đừng mở issue công khai; hãy báo riêng theo [chính sách bảo mật](.github/SECURITY.md).
+
 - **Không chèn được trường vào payload.** Mỗi trường EMVCo có độ dài 2 chữ số; giá trị dài quá 99 ký tự hoặc chứa ký tự ngoài ASCII in được sẽ bị từ chối chứ không được mã hóa, nên nội dung chuyển khoản không thể làm lệch cấu trúc để sửa số tiền hay tài khoản.
 - **Kiểm tra chặt đầu vào.** Regex neo bằng `\A...\z` (không chấp nhận ký tự xuống dòng ở cuối), số tiền chỉ gồm chữ số, chuỗi UTF-8 hỏng bị loại bỏ thay vì gây lỗi.
 - **Markup chỉ gồm số do package tính ra.** SVG không chứa dữ liệu người dùng; component Blade escape mọi thuộc tính.

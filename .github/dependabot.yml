@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # The actions in .github/workflows are pinned to commits; this keeps the pins current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Leave a new release alone for a week, so a compromised one is likely to be caught first.
+    # Security updates are not delayed by this.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # composer.json only: the package ships no lock file. A release outside the allowed range,
+  # such as a new Laravel major, arrives as a pull request that widens the range, and the
+  # test workflow shows whether the package works with it.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: widen
+    cooldown:
+      default-days: 7
+    groups:
+      # The illuminate components and Testbench only move together.
+      laravel:
+        patterns:
+          - "illuminate/*"
+          - "orchestra/*"

@@ -12,7 +12,8 @@
     ],
     "support": {
         "issues": "https://github.com/anhtuank7c/vietqr/issues",
-        "source": "https://github.com/anhtuank7c/vietqr"
+        "source": "https://github.com/anhtuank7c/vietqr",
+        "security": "https://github.com/anhtuank7c/vietqr/security/policy"
     },
     "keywords": [
         "laravel",
