@@ -3,6 +3,7 @@
 [![tests](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/anhtuank7c/vietqr/actions/workflows/tests.yml)
 [![Phiên bản](https://img.shields.io/packagist/v/anhtuank7c/vietqr.svg?label=version)](https://packagist.org/packages/anhtuank7c/vietqr)
 [![Lượt tải](https://img.shields.io/packagist/dt/anhtuank7c/vietqr.svg?label=downloads)](https://packagist.org/packages/anhtuank7c/vietqr/stats)
+[![Issues](https://img.shields.io/github/issues/anhtuank7c/vietqr.svg?label=issues)](https://github.com/anhtuank7c/vietqr/issues)
 
 Tạo mã **VietQR (NAPAS 247)** ngay trong ứng dụng Laravel, không gọi API bên ngoài: chuỗi payload EMVCo, ảnh QR dạng SVG / PNG / JPG, tra cứu ngân hàng và link ảnh Quick Link của img.vietqr.io.
 
