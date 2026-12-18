@@ -1,6 +1,8 @@
 MIT License
 
 Copyright (c) 2026 Tuan Nguyen
+Copyright (c) 2022-2026 Casso (this package is based on vietqr-node: https://github.com/vietqr/vietqr-node)
+Copyright (c) Project Nayuki (QR Code generator library used by vietqr-node: https://www.nayuki.io/page/qr-code-generator-library)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,25 +21,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-
-Based on vietqr-node
-
-This package is based on vietqr-node, the VietQR library for Node.js:
-
-    https://github.com/vietqr/vietqr-node
-
-It is a PHP/Laravel port of that project. The VietQR payload algorithm, the
-Quick Link format and the reference test vectors come from vietqr-node, which
-is distributed under the MIT License:
-
-    Copyright (c) 2022-2026 Casso
-
-The QR Code encoder in src/Qr/Encoder.php is a PHP port of the QR Code
-generator library that vietqr-node bundles:
-
-    https://www.nayuki.io/page/qr-code-generator-library
-    Copyright (c) Project Nayuki. MIT License.
-
-The full Project Nayuki notice is kept in src/Qr/Encoder.php.
